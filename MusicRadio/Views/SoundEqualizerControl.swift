@@ -29,7 +29,7 @@ struct SoundEqualizerControl: View {
 //                    }
 //                    .padding(8)
                     
-                    Text("Presets").font(.title3).padding(.vertical, 10)
+                    Text("Preset EQ").font(.title3).padding(.vertical, 10)
                     
                     Picker("", selection: $playerManager.selectedPreset) {
                         ForEach(Preset.allCases) { preset in
@@ -39,22 +39,6 @@ struct SoundEqualizerControl: View {
                     }
                     .pickerStyle(.segmented)
                     .frame(width: 360)
-   
-                    // does not work because the Picker puts the Image on the left, not below 
-//                    Picker("", selection: $playerManager.selectedPreset) {
-//                        ForEach(Preset.allCases) { preset in
-//                            VStack {
-//                                Text(preset.rawValue)
-//                                if (preset == playerManager.selectedPreset) && playerManager.isPresetModified {
-//                                    Image(systemName: "slider.horizontal.3")
-//                                        .font(.caption)
-//                                        .foregroundStyle(.blue)
-//                                }
-//                            }.tag(preset)
-//                        }
-//                    }
-//                    .pickerStyle(.segmented)
-//                    .frame(width: 360)
 
                     Text("dB").font(.title3).offset(y: 30)
                     

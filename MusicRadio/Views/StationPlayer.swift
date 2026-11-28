@@ -7,6 +7,7 @@
 import SwiftUI
 import AVFoundation
 import MediaPlayer
+import AudioStreaming
 
 
 struct StationPlayer: View {
@@ -153,3 +154,19 @@ struct SystemVolumeSlider: UIViewRepresentable {
 
     func updateUIView(_ uiView: MPVolumeView, context: Context) {}
 }
+
+// control the player volume, not used
+// see PlayerManager init() and set "var audio: AudioPlayerService", note the "var"
+//struct SystemVolumeSlider1: View {
+//    @Environment(PlayerManager.self) var playerManager
+//    
+//    @State private var vol = 0.0
+//    
+//    var body: some View {
+//        @Bindable var playerManager = playerManager
+//        VStack {
+//            Slider(value: $playerManager.audio.player.volume,  in: 0...1,   step: 0.05)
+//        }
+//        .frame(maxWidth: .infinity)
+//    }
+//}
