@@ -90,7 +90,19 @@ struct Networker {
         station.isTV ? Networker.defaultTVImg() : Networker.defaultRadioImg()
     }
 
+    private func fetchJSON1<T: Decodable>(_ components: URLComponents) async throws -> T {
+        guard let url = components.url else {
+            throw ServerHostError.invalidURL
+        }
+        let data = try await fetch(url)
+        return try decoder.decode(T.self, from: data)
+    }
+    
     private func fetchJSON<T: Decodable>(_ components: URLComponents) async throws -> T {
+        var components = components
+        var queryItems = components.queryItems ?? []
+        queryItems.append(URLQueryItem(name: "hidebroken", value: "true"))
+        components.queryItems = queryItems
         guard let url = components.url else {
             throw ServerHostError.invalidURL
         }
@@ -109,7 +121,7 @@ struct Networker {
         
         return data
     }
-    
+
     private func validate(_ response: URLResponse) throws {
         guard let response = response as? HTTPURLResponse else {
             throw ServerHostError.invalidResponse

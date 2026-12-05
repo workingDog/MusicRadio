@@ -123,6 +123,12 @@ struct ContentView: View {
                     try modelContext.save()
                     lastUpdate = .now
                 }
+                
+                // for testing
+//                let allCountries = try await networker.getAllCountries()
+//                let totalStations = allCountries.reduce(0) { $0 + ($1.stationcount ?? 0) }
+//                print("----> totalStations: \(totalStations)")
+                
             } catch {
                 AppLogger.logPublic(error)
             }
