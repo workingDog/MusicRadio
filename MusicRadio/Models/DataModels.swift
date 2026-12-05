@@ -43,9 +43,11 @@ final class RadioStation: Codable {
     var isFavourite: Bool = false
     var isPlaying: Bool = false
     var faviconData: Data? = nil
+    
     // is a TV station
     var isTV: Bool {
-        return url.lowercased().trim().hasSuffix(".m3u8")
+        let path = URL(string: url.trim())?.path.lowercased() ?? url.trim().lowercased()
+        return path.hasSuffix(".mp4") || path.hasSuffix(".mpd")
     }
     
     var changeuuid: String

@@ -90,13 +90,13 @@ struct Networker {
         station.isTV ? Networker.defaultTVImg() : Networker.defaultRadioImg()
     }
 
-    private func fetchJSON1<T: Decodable>(_ components: URLComponents) async throws -> T {
-        guard let url = components.url else {
-            throw ServerHostError.invalidURL
-        }
-        let data = try await fetch(url)
-        return try decoder.decode(T.self, from: data)
-    }
+//    private func fetchJSON1<T: Decodable>(_ components: URLComponents) async throws -> T {
+//        guard let url = components.url else {
+//            throw ServerHostError.invalidURL
+//        }
+//        let data = try await fetch(url)
+//        return try decoder.decode(T.self, from: data)
+//    }
     
     private func fetchJSON<T: Decodable>(_ components: URLComponents) async throws -> T {
         var components = components
